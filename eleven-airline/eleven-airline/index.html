@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELEVEN Airlines - Дешевые авиабилеты</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-background">
+        <!-- Hero Background Image -->
+        <div class="hero-bg-image"></div>
+        <div class="bg-gradient-overlay"></div>
+        
+        <!-- Animated Overlay -->
+        <div class="animated-overlay"></div>
+        
+        <!-- Floating Particles (много звезд) -->
+        <div class="floating-particles" id="floatingParticles"></div>
+        
+        <!-- Interactive Light Effect -->
+        <div class="interactive-light" id="interactiveLight"></div>
+        
+        <!-- Geometric Shapes -->
+        <div class="geometric-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+        </div>
+        
+        <!-- Aircraft Silhouettes -->
+        <div class="aircraft-silhouettes">
+            <div class="aircraft aircraft-1">✈️</div>
+            <div class="aircraft aircraft-2">🛩️</div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <div class="logo group" onclick="showToast('ELEVEN Airlines', 'Добро пожаловать на главную страницу')">
+                    <div class="logo-icon-container">
+                        <div class="logo-blur-bg"></div>
+                        <div class="logo-icon">
+                            <i class="fas fa-plane"></i>
+                        </div>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-main">ELEVEN</span>
+                        <span class="logo-sub">Airlines</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="nav-desktop">
+                    <button class="nav-btn" onclick="openAuthModal('login')">
+                        <i class="fas fa-user"></i>
+                        Профиль
+                    </button>
+                    <button class="nav-btn" onclick="handleLanguageClick()">
+                        <i class="fas fa-globe"></i>
+                        UZS • RU
+                    </button>
+                    <button class="nav-btn" onclick="handleSupportClick()">
+                        <i class="fas fa-question-circle"></i>
+                        Поддержка
+                    </button>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()">
+                    <div class="menu-icon-wrapper">
+                        <i class="fas fa-bars menu-icon" id="menuIcon"></i>
+                        <i class="fas fa-times close-icon" id="closeIcon"></i>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div class="nav-mobile" id="mobileNav">
+                <div class="nav-mobile-content">
+                    <button class="nav-mobile-btn" onclick="openAuthModal('login'); closeMobileMenu()">
+                        <i class="fas fa-user"></i>
+                        Профиль
+                    </button>
+                    <button class="nav-mobile-btn" onclick="handleLanguageClick()">
+                        <i class="fas fa-globe"></i>
+                        UZS • RU
+                    </button>
+                    <button class="nav-mobile-btn" onclick="handleSupportClick()">
+                        <i class="fas fa-question-circle"></i>
+                        Поддержка
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <span class="hero-title-line1 animate-text-glow">Здесь покупают</span>
+                        <span class="hero-title-line2 animate-text-shimmer">дешёвые авиабилеты</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Сравниваем цены сотен авиакомпаний и находим лучшие предложения
+                    </p>
+                </div>
+
+                <!-- Flight Search Hero -->
+                <div class="flight-search-hero">
+                    <!-- Trip Type Selector -->
+                    <div class="trip-type-selector">
+                        <div class="trip-type-buttons">
+                            <button class="trip-type-btn active" data-type="roundtrip" onclick="setTripType('roundtrip')">
+                                Туда и обратно
+                            </button>
+                            <button class="trip-type-btn" data-type="oneway" onclick="setTripType('oneway')">
+                                В одну сторону
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Search Form -->
+                    <div class="search-form-card group">
+                        <form class="search-form" onsubmit="handleFlightSearch(event)">
+                            <div class="search-form-grid">
+                                <!-- From City -->
+                                <div class="form-field group-field">
+                                    <label>Откуда</label>
+                                    <div class="input-wrapper">
+                                        <i class="fas fa-map-marker-alt input-icon"></i>
+                                        <select id="fromCity" class="form-input" required>
+                                            <option value="">Город отправления</option>
+                                            <option value="Ташкент">Ташкент (TAS)</option>
+                                            <option value="Самарканд">Самарканд (SKD)</option>
+                                            <option value="Бухара">Бухара (BHK)</option>
+                                            <option value="Ургенч">Ургенч (UGC)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Swap Button -->
+                                <div class="swap-button-container">
+                                    <button type="button" class="swap-btn group-swap" onclick="swapCities()" id="swapBtn">
+                                        <i class="fas fa-exchange-alt"></i>
+                                    </button>
+                                </div>
+
+                                <!-- To City -->
+                                <div class="form-field group-field">
+                                    <label>Куда</label>
+                                    <div class="input-wrapper">
+                                        <i class="fas fa-map-marker-alt input-icon"></i>
+                                        <select id="toCity" class="form-input" required>
+                                            <option value="">Город назначения</option>
+                                            <option value="Москва">Москва (SVO)</option>
+                                            <option value="Стамбул">Стамбул (IST)</option>
+                                            <option value="Дубай">Дубай (DXB)</option>
+                                            <option value="Дели">Дели (DEL)</option>
+                                            <option value="Алматы">Алматы (ALA)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Departure Date -->
+                                <div class="form-field group-field">
+                                    <label>Туда</label>
+                                    <div class="input-wrapper">
+                                        <i class="fas fa-calendar input-icon"></i>
+                                        <input type="date" id="departureDate" class="form-input" required>
+                                    </div>
+                                </div>
+
+                                <!-- Return Date -->
+                                <div class="form-field group-field" id="returnDateField">
+                                    <label>Обратно</label>
+                                    <div class="input-wrapper">
+                                        <i class="fas fa-calendar input-icon"></i>
+                                        <input type="date" id="returnDate" class="form-input">
+                                    </div>
+                                </div>
+
+                                <!-- Passengers -->
+                                <div class="form-field group-field">
+                                    <label>Пассажиры</label>
+                                    <div class="input-wrapper">
+                                        <i class="fas fa-users input-icon"></i>
+                                        <select id="passengers" class="form-input">
+                                            <option value="1">1 пассажир</option>
+                                            <option value="2">2 пассажира</option>
+                                            <option value="3">3 пассажира</option>
+                                            <option value="4">4 пассажира</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Search Button -->
+                            <div class="search-button-container">
+                                <button type="submit" class="search-btn group-search" id="searchBtn">
+                                    <i class="fas fa-search search-icon"></i>
+                                    <span class="search-text">Найти билеты</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Additional Options -->
+                    <div class="additional-options">
+                        <button class="option-btn group" onclick="handleComplexRoute()">
+                            <i class="fas fa-route"></i>
+                            Составить сложный маршрут
+                        </button>
+                        <button class="option-btn group" onclick="handleLowPriceCalendar()">
+                            <i class="fas fa-chart-line"></i>
+                            Календарь низких цен
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Destinations -->
+        <section class="popular-destinations">
+            <div class="background-pattern"></div>
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="animate-fade-in-up">Популярные направления</h2>
+                    <p class="animate-fade-in-up animation-delay-200">Откройте мир с ELEVEN Airlines</p>
+                </div>
+
+                <div class="destinations-grid" id="destinationsGrid">
+                    <!-- Destinations will be populated by JavaScript -->
+                </div>
+
+                <div class="view-all-container">
+                    <button class="view-all-btn group" onclick="handleViewAllDestinations()">
+                        <span>Все направления</span>
+                        <i class="fas fa-plane view-all-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="features-bg-shapes">
+                <div class="bg-shape bg-shape-1"></div>
+                <div class="bg-shape bg-shape-2"></div>
+            </div>
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="animate-fade-in-up">Почему выбирают ELEVEN</h2>
+                    <p class="animate-fade-in-up animation-delay-200">
+                        Наши преимущества делают каждый полет незабываемым
+                    </p>
+                </div>
+
+                <div class="features-grid" id="featuresGrid">
+                    <!-- Features will be populated by JavaScript -->
+                </div>
+
+                <!-- Statistics -->
+                <div class="statistics-grid" id="statisticsGrid">
+                    <!-- Statistics will be populated by JavaScript -->
+                </div>
+
+                <div class="learn-more-container">
+                    <button class="learn-more-btn" onclick="handleLearnMore()">
+                        <span>Узнать больше о ELEVEN</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loyalty Program -->
+        <section class="loyalty-program">
+            <div class="loyalty-bg-elements">
+                <div class="loyalty-bg-shape loyalty-bg-shape-1"></div>
+                <div class="loyalty-bg-shape loyalty-bg-shape-2"></div>
+                <div class="loyalty-bg-shape loyalty-bg-shape-3"></div>
+            </div>
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="animate-fade-in-up">Программа лояльности ELEVEN Miles</h2>
+                    <p class="animate-fade-in-up animation-delay-200">Зарабатывайте мили и получайте привилегии</p>
+                </div>
+
+                <div class="loyalty-tiers" id="loyaltyTiers">
+                    <!-- Loyalty tiers will be populated by JavaScript -->
+                </div>
+
+                <!-- Miles Calculator -->
+                <div class="miles-calculator group">
+                    <div class="calculator-header">
+                        <i class="fas fa-calculator animate-bounce"></i>
+                        <h3>Калькулятор миль</h3>
+                    </div>
+                    <div class="calculator-form">
+                        <div class="calculator-inputs">
+                            <div class="calculator-field">
+                                <label>Маршрут</label>
+                                <select id="routeSelect" class="calculator-select">
+                                    <option value="">Выберите маршрут</option>
+                                    <option value="1200">Ташкент - Москва (1,200 миль)</option>
+                                    <option value="800">Ташкент - Стамбул (800 миль)</option>
+                                    <option value="1500">Ташкент - Дубай (1,500 миль)</option>
+                                    <option value="600">Ташкент - Алматы (600 миль)</option>
+                                </select>
+                            </div>
+                            <div class="calculator-field">
+                                <label>Класс обслуживания</label>
+                                <select id="classSelect" class="calculator-select">
+                                    <option value="1">Эконом (1x)</option>
+                                    <option value="1.5">Бизнес (1.5x)</option>
+                                    <option value="2">Первый класс (2x)</option>
+                                </select>
+                            </div>
+                            <button type="button" class="calculate-btn" onclick="calculateMiles()">
+                                Рассчитать
+                            </button>
+                        </div>
+                        <div class="calculator-result group">
+                            <p>Вы заработаете: <span id="milesResult" class="miles-number animate-pulse">1200</span> миль</p>
+                            <div class="miles-info">
+                                <i class="fas fa-plane"></i>
+                                <span>Мили будут зачислены после полета</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="join-program-container">
+                    <button class="join-program-btn group" onclick="openJoinProgramModal()">
+                        <span>Присоединиться к программе</span>
+                        <i class="fas fa-arrow-right join-arrow"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Company Info -->
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon">
+                            <i class="fas fa-plane"></i>
+                        </div>
+                        <div class="footer-logo-text">
+                            <h3>ELEVEN</h3>
+                            <p>Airlines</p>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Ваш надежный партнер в мире авиаперевозок. Летаем с комфортом и безопасностью с 2020 года.
+                    </p>
+                    <div class="social-links">
+                        <button class="social-btn" onclick="handleSocialClick('Facebook')">
+                            <i class="fab fa-facebook"></i>
+                        </button>
+                        <button class="social-btn" onclick="handleSocialClick('Twitter')">
+                            <i class="fab fa-twitter"></i>
+                        </button>
+                        <button class="social-btn" onclick="handleSocialClick('Instagram')">
+                            <i class="fab fa-instagram"></i>
+                        </button>
+                        <button class="social-btn" onclick="handleSocialClick('YouTube')">
+                            <i class="fab fa-youtube"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-section">
+                    <h4>Быстрые ссылки</h4>
+                    <ul class="footer-links">
+                        <li><button class="footer-link" onclick="handleFooterLink('О компании')">О компании</button></li>
+                        <li><button class="footer-link" onclick="handleFooterLink('Наш флот')">Наш флот</button></li>
+                        <li><button class="footer-link" onclick="handleFooterLink('Направления')">Направления</button></li>
+                        <li><button class="footer-link" onclick="handleFooterLink('Программа лояльности')">Программа лояльности</button></li>
+                        <li><button class="footer-link" onclick="handleFooterLink('Новости')">Новости</button></li>
+                        <li><button class="footer-link" onclick="handleFooterLink('Карьера')">Карьера</button></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div class="footer-section">
+                    <h4>Услуги</h4>
+                    <ul class="footer-links">
+                        <li><button class="footer-link" onclick="handleFooterLink('Онлайн регистрация')">Онлайн регистрация</button></li>
+                        <li><button class="footer-link" onclick="handleFooterLink('Выбор места')">Выбор места</button></li>
+                        <li><button class="footer-link" onclick="handleFooterLink('Дополнительный багаж')">Дополнительный багаж</button></li>
+                        <li><button class="footer-link" onclick="handleFooterLink('Питание на борту')">Питание на борту</button></li>
+                        <li><button class="footer-link" onclick="handleFooterLink('Бизнес-залы')">Бизнес-залы</button></li>
+                        <li><button class="footer-link" onclick="handleFooterLink('Трансферы')">Трансферы</button></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Newsletter -->
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <div class="contact-info">
+                        <button class="contact-btn" onclick="handleContactClick('Телефон', '+998 71 123 45 67')">
+                            <i class="fas fa-phone"></i>
+                            +998 71 123 45 67
+                        </button>
+                        <button class="contact-btn" onclick="handleContactClick('Email', 'info@eleven.uz')">
+                            <i class="fas fa-envelope"></i>
+                            info@eleven.uz
+                        </button>
+                        <button class="contact-btn" onclick="handleContactClick('Адрес', 'Ташкент, Узбекистан')">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Ташкент, Узбекистан
+                        </button>
+                    </div>
+
+                    <div class="newsletter">
+                        <h5>Подписка на новости</h5>
+                        <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+                            <input type="email" id="newsletterEmail" placeholder="Ваш email" required>
+                            <button type="submit">Подписаться</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 ELEVEN Airlines. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content animate-modal-appear">
+            <div class="modal-header">
+                <h3 id="authModalTitle">Вход в аккаунт</h3>
+                <button class="modal-close" onclick="closeModal('authModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="authForm" onsubmit="handleAuthSubmit(event)">
+                    <div class="form-fields" id="authFormFields">
+                        <!-- Form fields will be populated by JavaScript -->
+                    </div>
+                    <button type="submit" class="modal-submit-btn" id="authSubmitBtn">Войти</button>
+                </form>
+                <div class="modal-switch">
+                    <button type="button" class="modal-switch-btn" id="authSwitchBtn" onclick="switchAuthMode()">
+                        Нет аккаунта? Зарегистрируйтесь
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Join Program Modal -->
+    <div class="modal" id="joinProgramModal">
+        <div class="modal-content animate-modal-appear">
+            <div class="modal-header">
+                <h3 class="animate-fade-in-up">Присоединиться к ELEVEN Miles</h3>
+                <button class="modal-close" onclick="closeModal('joinProgramModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="joinProgramForm" onsubmit="handleJoinProgramSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-field group animate-fade-in-up animation-delay-200">
+                            <label>Имя *</label>
+                            <input type="text" id="firstName" class="modal-input" required>
+                        </div>
+                        <div class="form-field group animate-fade-in-up animation-delay-300">
+                            <label>Фамилия *</label>
+                            <input type="text" id="lastName" class="modal-input" required>
+                        </div>
+                    </div>
+                    <div class="form-field group animate-fade-in-up animation-delay-400">
+                        <label>Email *</label>
+                        <input type="email" id="programEmail" class="modal-input" required>
+                    </div>
+                    <div class="form-field group animate-fade-in-up animation-delay-500">
+                        <label>Телефон *</label>
+                        <input type="tel" id="programPhone" class="modal-input" placeholder="+998 90 123 45 67" required>
+                    </div>
+                    <button type="submit" class="modal-submit-btn animate-fade-in-up animation-delay-600">
+                        Присоединиться
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Modal -->
+    <div class="modal" id="appModal">
+        <div class="modal-content animate-modal-appear">
+            <div class="modal-header">
+                <h3>
+                    <div class="app-modal-icon animate-bounce">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    Ваш браузер устарел 😔
+                </h3>
+                <button class="modal-close" onclick="closeModal('appModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Чтобы пользоваться ELEVEN стабильно и безопасно, установите последнюю версию любого из браузеров:</p>
+                
+                <div class="browser-buttons">
+                    <button class="browser-btn chrome animate-fade-in-up" onclick="handleBrowserDownload('Chrome')">Chrome</button>
+                    <button class="browser-btn firefox animate-fade-in-up animation-delay-100" onclick="handleBrowserDownload('Firefox')">Firefox</button>
+                    <button class="browser-btn opera animate-fade-in-up animation-delay-200" onclick="handleBrowserDownload('Opera')">Opera</button>
+                </div>
+
+                <div class="app-download-section">
+                    <h4>Установите свежую версию мобильного приложения</h4>
+                    <div class="app-download-content">
+                        <div class="qr-code animate-pulse">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+                        <div class="app-stores">
+                            <p>Включите камеру смартфона и наведите на этот код →</p>
+                            <div class="store-buttons">
+                                <button class="store-btn" onclick="handleAppDownload('App Store')">App Store</button>
+                                <button class="store-btn" onclick="handleAppDownload('Google Play')">Google Play</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="continue-btn" onclick="closeModal('appModal')">
+                    Продолжить на свой страх и риск
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-plane animate-spin"></i>
+            <p>Ищем билеты...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
